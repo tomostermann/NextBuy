@@ -1,3 +1,8 @@
 .venv
 .ruff_cache
 datasets/*.csv
+cleaned_aisles.csv
+cleaned_departments.csv
+cleaned_order_products.csv
+cleaned_orders.csv
+cleaned_products.csv
