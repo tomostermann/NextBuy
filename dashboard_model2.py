@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 import streamlit as st
 import joblib
 
-st.set_page_config(page_title="Dashboard NextBuy", layout='centered', initial_sidebar_state='collapsed')
+st.set_page_config(page_title="Dashboard NextBuy: model 2", layout='centered', initial_sidebar_state='collapsed')
 
 st.markdown("""
     <style>
@@ -11,23 +11,31 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-st.title("Dashboard NextBuy")
+st.title("Performance prediction model for each department based on the day")
+
+@st.cache_resource
+def load_model():
+    return joblib.load("model_2.pkl")
+
+@st.cache_data
+def load_data_and_rules():
+    data = pd.read_csv("question_8.csv")
+
+    data["weekend"] = data["order_dow"].isin([0, 6]).astype(int)
+
+    order_sizes = data.groupby("order_id")["product_id"].count()
+    data["nb_products"] = data["order_id"].map(order_sizes)                     # Number of products for each order
+    data["large_order"] = (data["nb_products"] > 10).astype(int)
 
 
-model = joblib.load("model_2.pkl")
+    data["reorder_rate"] = data.groupby("department_id")["reordered"].transform("mean")     # Reorder rate
 
-data = pd.read_csv("question_8.csv")
+    data["frequent_buyer"] = (data["days_since_prior_order"] < 7).astype(int)           # Regular customer
 
-data["weekend"] = data["order_dow"].isin([0, 6]).astype(int)
+    return data
 
-order_sizes = data.groupby("order_id")["product_id"].count()
-data["nb_products"] = data["order_id"].map(order_sizes)                     # Number of products for each order
-data["large_order"] = (data["nb_products"] > 10).astype(int)
-
-
-data["reorder_rate"] = data.groupby("department_id")["reordered"].transform("mean")     # Reorder rate
-
-data["frequent_buyer"] = (data["days_since_prior_order"] < 7).astype(int)           # Regular customer
+model = load_model()
+data = load_data_and_rules()
 
 dept_daily = data.groupby(["order_dow", "department_id"]).agg({
     "order_number": "mean",
@@ -73,7 +81,7 @@ if st.button(f"Ranking of the department for {day_of_the_weeek}"):
         rows = dept_stats[model.feature_names_in_]
         dept_stats["predicted_efficiency"] = model.predict(rows)
 
-        ranking = dept_stats[["department_id", "department", "predicted_efficiency"]]\
+        ranking = dept_stats[["department", "predicted_efficiency"]]\
             .sort_values("predicted_efficiency", ascending=False)\
             .reset_index(drop=True)                                                 # Ranking by decreasing efficiency
 
@@ -82,5 +90,4 @@ if st.button(f"Ranking of the department for {day_of_the_weeek}"):
         st.dataframe(ranking)
 
         best_dept_name = ranking.iloc[0]['department']
-        best_dept_id = ranking.iloc[0]['department_id']
-        st.success(f"The most efficient department this day is : {best_dept_id}, {best_dept_name}")
+        st.success(f"The most efficient department this day is : {best_dept_name}")
