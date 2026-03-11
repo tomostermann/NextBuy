@@ -14,7 +14,7 @@ st.markdown("""
 st.title("Dashboard NextBuy")
 
 
-model = joblib.load("model.pkl")
+model = joblib.load("model_2.pkl")
 
 data = pd.read_csv("question_8.csv")
 
@@ -83,4 +83,4 @@ if st.button(f"Ranking of the department for {day_of_the_weeek}"):
 
         best_dept_name = ranking.iloc[0]['department']
         best_dept_id = ranking.iloc[0]['department_id']
-        st.success(f"Le département le plus efficace ce jour est : {best_dept_id}, {best_dept_name}")
+        st.success(f"The most efficient department this day is : {best_dept_id}, {best_dept_name}")
