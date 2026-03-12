@@ -90,6 +90,7 @@ select_day = [
     "SUNDAY",
 ]
 
+<<<<<<< HEAD
 day_of_the_weeek = st.selectbox(
     "SELECT THE DAY", select_day, index=select_day.index("MONDAY")
 )
@@ -99,6 +100,14 @@ if st.button(f"Ranking of the department for {day_of_the_weeek}"):
     d = data[
         data["order_dow"] == selection_day
     ]  # Finding rows matching the selected day
+=======
+day_of_the_week = st.selectbox("SELECT THE DAY", select_day, index=select_day.index("MONDAY"))
+selection_day = days_name[day_of_the_week]                                             # Converting day name to number
+
+if st.button(f"Ranking of the department for {day_of_the_week}"):
+
+    d = data[data["order_dow"] == selection_day]                            # Finding rows matching the selected day
+>>>>>>> c15080e477fabdf74571cdf5d995fec705ec31aa
 
     if d.empty:
         st.error("No data for this day")
@@ -122,17 +131,44 @@ if st.button(f"Ranking of the department for {day_of_the_weeek}"):
         dept_stats["weekend"] = weekend
 
         rows = dept_stats[model.feature_names_in_]
-        dept_stats["predicted_efficiency"] = model.predict(rows)
+        dept_stats["predicted_number_of_orders"] = model.predict(rows)
 
-        ranking = (
-            dept_stats[["department", "predicted_efficiency"]]
-            .sort_values("predicted_efficiency", ascending=False)
-            .reset_index(drop=True)
-        )  # Ranking by decreasing efficiency
+        ranking = dept_stats[["department", "predicted_number_of_orders"]]\
+            .sort_values("predicted_number_of_orders", ascending=False)\
+            .reset_index(drop=True)                                                 # Ranking by decreasing efficiency
 
         ranking.index += 1
 
         st.dataframe(ranking)
 
-        best_dept_name = ranking.iloc[0]["department"]
-        st.success(f"The most efficient department this day is : {best_dept_name}")
+        best_dept_name = ranking.iloc[0]['department']
+        best_avg_order = round(ranking.iloc[0]['predicted_number_of_orders'], 2)
+        st.success(f"The best performing department this day is : {best_dept_name}, with an average number of orders of : {best_avg_order}")
+
+        plt.style.use("default")
+        bg_color = "#0D1117"
+        line_color = "#3DDC6E"
+
+        fig, ax = plt.subplots(figsize=(10,5))
+
+        fig.patch.set_facecolor(bg_color)
+        ax.set_facecolor(bg_color)
+
+        ax.plot(
+            ranking["department"],
+            ranking["predicted_number_of_orders"],
+            color=line_color,
+            linewidth=2
+        )
+
+        ax.set_ylabel("Prediction of the average number of orders", color="white")
+        ax.set_title(f"Department ranking for {day_of_the_week}", color="white")
+        ax.invert_xaxis()
+        ax.tick_params(colors="white")
+        ax.grid(True, color="#2a2a2a")
+
+        plt.xticks(rotation=45)
+        plt.tight_layout()
+        st.pyplot(fig)
+
+        st.text(f"Here is a prediction graph representing the performance of each department based on the average number of orders the {day_of_the_week}")  
