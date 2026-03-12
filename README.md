@@ -70,5 +70,6 @@ Open `main.ipynb` for exploratory analysis and `model.ipynb` for ML models.
 ### Dashboard
 
 ```bash
+streamlit run dashboard_model1.py
 streamlit run dashboard_model2.py
 ```
