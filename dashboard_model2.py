@@ -119,4 +119,4 @@ if st.button(f"Ranking of the department for {day_of_the_week}"):
         plt.tight_layout()
         st.pyplot(fig)
 
-        st.text(f"Here is a prediction graph representing the performance of each department based on the average number of orders the {day_of_the_week}")  
+        st.text(f"Here is a prediction graph representing the performance of each department based on the average number of orders the {day_of_the_week}.")  
