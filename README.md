@@ -1,12 +1,12 @@
 # NextBuy - E-Commerce Data Analytics & Machine Learning
 
-Projet Epitech d'analyse de données e-commerce et de machine learning pour prédire les comportements d'achat et optimiser les performances par département.
+Epitech project for e-commerce data analysis and machine learning to predict purchasing behaviors and optimize performance by department.
 
 ## Datasets
 
-Le projet utilise 5 jeux de données :
+The project uses 5 datasets:
 
-| Fichier
+| File
 |---------
 | `orders.csv`
 | `order_products.csv`
@@ -14,45 +14,45 @@ Le projet utilise 5 jeux de données :
 | `departments.csv`
 | `aisles.csv`
 
-## Questions d'analyse (Q1-Q8)
+## Analysis Questions (Q1-Q8)
 
-1. Top 10 des produits les plus vendus
-2. Top 10 des produits les moins vendus par jour de la semaine
-3. Top 10 des produits ajoutés en premier au panier
-4. Top 10 des produits les plus ajoutés quand le produit le plus ajouté est dans le panier
-5. Top 10 des produits les plus récommandés
-6. Quand les clients commandent-ils habituellement ? (par jour)
-7. Quel département propose le moins de produits ?
-8. Ventes par département par jour de la semaine (heatmap)
+1. Top 10 best-selling products
+2. Top 10 least-sold products by day of the week
+3. Top 10 products added first to the cart
+4. Top 10 most added products when the most added product is in the cart
+5. Top 10 most reordered products
+6. When do customers usually order? (by day)
+7. Which department offers the fewest products?
+8. Sales by department by day of the week (heatmap)
 
-## Modèles de Machine Learning
+## Machine Learning Models
 
-### Modèle 1 - Recommandation de produits
+### Model 1 - Product Recommendation
 
-- Algorithme : **Apriori** (association rules mining)
-- Métriques : Support, Confiance, Lift
-- Suggère des produits complémentaires en fonction du panier
+- Algorithm: **Apriori** (association rules mining)
+- Metrics: Support, Confidence, Lift
+- Suggests complementary products based on the cart
 
-### Modèle 2 - Prédiction d'efficacité des départements
+### Model 2 - Department Efficiency Prediction
 
-- Algorithme : **Random Forest Regressor** (300 estimators)
-- Performance : R² = 0.990, MAE = 0.101, RMSE = 0.219
-- Prédit la performance des départements par jour de la semaine
+- Algorithm: **Random Forest Regressor** (300 estimators)
+- Performance: R² = 0.990, MAE = 0.101, RMSE = 0.219
+- Predicts department performance by day of the week
 
-## Structure du projet
+## Project Structure
 
 ```
 NEXTBUY/
-├── datasets/                  # Données brutes (CSV)
-├── cleaned_datasets/          # Données nettoyées
-├── main.ipynb                 # Notebook principal (nettoyage + Q1-Q8)
-├── model.ipynb                # Développement des modèles ML
-├── dashboard_model1.py        # Dashboard recommandation produits
-├── dashboard_model2.py        # Dashboard Streamlit efficacité départements
-├── model_1.pkl                # Modèle 1 sérialisé (règles d'association)
-├── model_2.pkl                # Modèle 2 sérialisé (RandomForest)
-├── question_*.csv             # Données fusionnées par question
-└── requirements.txt           # Dépendances Python
+├── datasets/                  # Raw data (CSV)
+├── cleaned_datasets/          # Cleaned data
+├── main.ipynb                 # Main notebook (cleaning + Q1-Q8)
+├── model.ipynb                # ML model development
+├── dashboard_model1.py        # Product recommendation dashboard
+├── dashboard_model2.py        # Streamlit department efficiency dashboard
+├── model_1.pkl                # Serialized Model 1 (association rules)
+├── model_2.pkl                # Serialized Model 2 (RandomForest)
+├── question_*.csv             # Merged data per question
+└── requirements.txt           # Python dependencies
 ```
 
 ## Installation
@@ -61,11 +61,11 @@ NEXTBUY/
 pip install -r requirements.txt
 ```
 
-## Utilisation
+## Usage
 
 ### Notebooks
 
-Ouvrir `main.ipynb` pour l'analyse exploratoire et `model.ipynb` pour les modèles ML.
+Open `main.ipynb` for exploratory analysis and `model.ipynb` for ML models.
 
 ### Dashboard
 

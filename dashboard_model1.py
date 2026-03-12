@@ -4,13 +4,20 @@ import matplotlib.pyplot as plt
 import joblib
 from mlxtend.frequent_patterns import apriori, association_rules
 
-st.set_page_config(page_title="Dashboard NextBuy: model 1", layout='centered', initial_sidebar_state='collapsed')
+st.set_page_config(
+    page_title="Dashboard NextBuy: model 1",
+    layout="centered",
+    initial_sidebar_state="collapsed",
+)
 
-st.markdown("""
+st.markdown(
+    """
     <style>
         h1 { text-align: center; }
     </style>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 st.title("Product recommendation prediction model")
 
@@ -21,7 +28,7 @@ def load_model():
 @st.cache_data
 def load_data_and_rules():
     data = pd.read_csv("question_1_3_4_5.csv")
-    
+
     top_products = data["product_name"].value_counts().head(1000).index
     data = data[data["product_name"].isin(top_products)]
 
@@ -31,7 +38,7 @@ def load_data_and_rules():
         .unstack()
         .fillna(0)
     )
-    basket = (basket > 0)
+    basket = basket > 0
 
     frequent_items = apriori(basket, min_support=0.01, use_colnames=True)
 
@@ -40,10 +47,12 @@ def load_data_and_rules():
 
     product_name = sorted(data["product_name"].str.strip().unique())
 
-    product_counts = rules["antecedents"].apply(lambda x: list(x)).explode().value_counts()
+    product_counts = (
+        rules["antecedents"].apply(lambda x: list(x)).explode().value_counts()
+    )
     valid_products = product_counts[product_counts > 0].index
     product_name = sorted([p for p in product_name if p in valid_products])
-    
+
     return rules, product_name
 
 model = load_model()
@@ -52,7 +61,6 @@ rules, product_name = load_data_and_rules()
 product = st.selectbox("Products", product_name, index=product_name.index("Banana"))
 
 if st.button(f"Top 5 products to add with : {product}"):
-
     rec = rules[rules["antecedents"].apply(lambda x: product in x)].copy()
     
     rec["antecedents"] = rec["antecedents"].apply(lambda x: ", ".join(list(x)))
